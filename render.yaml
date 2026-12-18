@@ -1,0 +1,28 @@
+# Render Blueprint — deploys the whole service with one click:
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: nuvio-latam-repack
+    runtime: node
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /healthz
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Optional: pin the public URL used on the landing page and health output.
+      # Leave unset and the server derives it from X-Forwarded-* headers.
+      - key: BASE_URL
+        sync: false
+      # Optional: override the plugin name shown in Nuvio.
+      - key: PLUGIN_NAME
+        sync: false
+      # Optional: comma-separated scraper ids to force-disable.
+      # Example: animeyt,peliserieshoy
+      - key: DISABLED_PROVIDERS
+        sync: false
+      # Optional: if set, ONLY these scraper ids stay enabled.
+      - key: ENABLED_PROVIDERS
+        sync: false

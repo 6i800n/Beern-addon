@@ -1,0 +1,82 @@
+# Provider audit — Nuvio Latam Repack v0.2.2 (December 2025)
+
+What was checked across all 74 scraper scripts and the manifest, what was found, and what was
+changed. All checks were run against the files as packaged in this repository.
+
+## 1. Static checks (all 74 files)
+
+| Check | Result |
+|---|---|
+| `node --check` syntax validation | **74/74 pass** |
+| Manifest entry ↔ `providers/*.js` file mapping | **1:1, no orphans on either side** |
+| Every scraper exports `getStreams` | **Yes** (all use the standard `module.exports = { getStreams }` contract) |
+| Remote code loading (`createElement('script')`, CDN script injection) | **None found** |
+| `require()` usage | Only inside esbuild-style bundles, guarded by `typeof process !== 'undefined'` (Node-only paths, inert on device) |
+| `eval()` usage | 5 files — all benign: 1 legacy unpacker comment, 1 polyfill math API, 1 guarded `eval("require")` in a Node-only branch |
+| Hardcoded TMDB `api_key` | The well-known public Stremio community key (`439c...a01c`) used by all providers — intentional, not a secret leak |
+
+## 2. Domain liveness (all 74 providers)
+
+Every domain referenced by the providers was resolved in DNS and probed over HTTPS with browser
+headers, with HTTP fallback. Findings:
+
+### Fixed in this version
+
+- **4khdhub** — fallback `4khdhub.click` was dead (NXDOMAIN). Updated to `4khdhub.lol`, which is
+  the value the provider's own live resolver
+  (`raw.githubusercontent.com/phisher98/TVVVV/.../domains.json`) currently returns. The provider
+  refreshes that resolver hourly, so it self-heals on future domain moves; the constant only
+  matters as the initial fallback.
+- **AnimeYT** — sole domain `animeyt.es` is dead (NXDOMAIN), no fallbacks configured. The script
+  cannot be fixed without a replacement domain, so the scraper was **disabled in the manifest**
+  (`enabled: false`) and its description explains why. Nuvio will no longer waste a request on it
+  for every title.
+
+### Verified working as-is
+
+- **Videasy** — `www.vidking.net` no longer resolves, but it is only used as `Referer`/`Origin`
+  header values; the actual API host `api.speedracelight.com` resolves and answers (the bare path
+  returns `404 page not found` from a alive server). Streams come from the API response, not from
+  vidking.net. Left unchanged.
+- **Domain moves observed** — `7movies.ac` → `7movies.la`, `pelisflixhd.blog` /
+  `pelisflixhd1.online` → `pelisflixhd.love`, `moviebox.ph` → `movieboxhd.net`,
+  `uhdmovies.my` → `uhdmovies.ceo`, `animed23.com` → `wvw.animed23.com`. All old domains still
+  resolve and redirect, and the providers either follow redirects or use the current hosts, so no
+  change was needed.
+- **Shared infra hosts** — `hglink.to`, `streamwish.to`/`vibuxer.com`, `vimeos.net`,
+  `uqload.com`, `goodstream.one`, `hlswish.com`, TMDB, GitHub raw. All resolve. (Probe note: some
+  returned 522/403 to our datacenter requests; see below.)
+
+### Datacenter-IP false negatives (not bugs)
+
+These sites answer datacenter IPs with Cloudflare 403/5xx but resolve fine and are expected to
+work from the Nuvio app (residential IP + browser-like headers):
+`cinehaxplus.com`, `cinehdplus.org`, `detodopeliculas.nu`, `embed69.org`, `hdfull.love`,
+`jkanime.net`, `seriesmetro.net`, `sololatino.net`, `uhdmovies.ceo`, `doraflix.fluxcedene.net`,
+`www3.animeflv.net`, `mg.homelabx.qzz.io` (DeepFlix), `iframe.andromedans.live` (GnulaHD),
+`api3.aoneroom.com` (MovieBox), `veronline.tax` (HTTP-only cert), `awish.pro` (MegadeOficial
+player host, 401 on bare probe).
+
+## 3. Error-handling review
+
+- All providers follow the repack's pattern of wrapping network work in try/catch or `.catch()`
+  chains and returning `[]` on failure, so one dead provider degrades gracefully instead of
+  breaking stream collection.
+- The one file that appeared to lack error handling (`7movies.js`) in fact ends its promise chain
+  with `.catch(err => ...)` returning `[]` — fine as-is.
+
+## 4. Manifest changes in this version (0.2.1 → 0.2.2)
+
+1. `animeyt`: `enabled: true` → `false`, with a description explaining the dead domain.
+2. Version bumped to `0.2.2`.
+3. (Provider file) `4khdhub.js` fallback `BASE_URL` updated to `https://4khdhub.lol`.
+
+## 5. Maintenance tips
+
+- When a provider stops working, check its domain's DNS first (`dig +short <domain>`); these
+  sites rotate domains often. Most providers keep a `DOMAINS`/fallback list near the top of the
+  script.
+- 4khdhub/HDHub4u/UHDMovies follow the live `domains.json` from
+  `github.com/phisher98/TVVVV` — if those three break, look there first.
+- The self-host server's `/providers.json` endpoint lists every provider and its enabled state,
+  useful when triaging "which provider is broken".

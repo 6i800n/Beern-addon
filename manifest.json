@@ -1,0 +1,1185 @@
+{
+  "name": "Nuvio Latam Repack",
+  "version": "0.2.2",
+  "scrapers": [
+    {
+      "id": "4khdhub",
+      "name": "4KHDHub",
+      "description": "4KHDHub filtrado: solo archivos con audio en Latino o Castellano.",
+      "version": "1.0.0",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/4khdhub.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "7movies",
+      "name": "7Movies",
+      "description": "Streams en español desde 7movies.ac (BigBang, Vexon, Orion, Titan…): detecta el audio de cada servidor y solo devuelve español.",
+      "version": "1.2.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/7movies.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "allcalidad",
+      "name": "AllCalidad (EliFilms)",
+      "description": "AllCalidad (EliFilms) desde allcalidad.cc, con allcalidad.re como respaldo.",
+      "version": "1.1.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/allcalidad.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "allpeliculasse",
+      "name": "AllpeliculasSE",
+      "description": "Peliculas y series en Latino desde AllPeliculas.",
+      "version": "1.1.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/allpeliculasse.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "animeav1",
+      "name": "AnimeAV1",
+      "description": "Streams en Español desde animeav1.com",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animeav1.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "animed23",
+      "name": "AnimeD23",
+      "description": "Streams en Español desde animed23.com",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animed23.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "animeflv",
+      "name": "AnimeFLV",
+      "description": "El mayor catálogo de anime en español.",
+      "version": "1.0.0",
+      "author": "Rem",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animeflv.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ]
+    },
+    {
+      "id": "animejl",
+      "name": "AnimeJL",
+      "description": "Streams en Español desde anime-jl.net",
+      "version": "1.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animejl.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "animeyt",
+      "name": "AnimeYT",
+      "description": "DESACTIVADO: su dominio (animeyt.es) ya no existe y no tiene alternativas configuradas.",
+      "version": "1.0.0",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animeyt.js",
+      "enabled": false,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "areadocumental",
+      "name": "Area Documental",
+      "description": "Documentales en Español desde Area Documental (video directo, sin embeds de terceros).",
+      "version": "2.7.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/areadocumental.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "areshd",
+      "name": "AresHD",
+      "description": "Streams en Español desde areshd.com",
+      "version": "1.0.0",
+      "author": "Droydr13",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/areshd.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "cinecalidad",
+      "name": "CineCalidad",
+      "description": "Streams en Español desde cinecalidad.vg",
+      "version": "2.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/cinecalidad.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "cinehax",
+      "name": "CineHax",
+      "description": "Streams en Español desde cinehax.org",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinehax.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "cinehaxplus",
+      "name": "CineHax+",
+      "description": "Streams en Español desde cinehaxplus.com",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinehaxplus.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "cinehdplus",
+      "name": "CineHDPlus",
+      "description": "Streams en Español desde cinehdplus.org",
+      "version": "1.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinehdplus.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "cinemitas",
+      "name": "Cinemitas",
+      "description": "Películas y series desde Cinemitas. Multi-resolución.",
+      "version": "1.0.1",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinemitas.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "cuevana",
+      "name": "Cuevana",
+      "description": "Cuevana, Un Buen Dato y dominios alternativos.",
+      "version": "1.0.2",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cuevana.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "danimados",
+      "name": "Danimados",
+      "description": "Series animadas y caricaturas en Español Latino desde Danimados.",
+      "version": "1.0.6",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/danimados.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "deepflix",
+      "name": "DeepFlix",
+      "description": "Streams en Español desde el portal DeepFlix (mg.homelabx.qzz.io)",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/deepflix.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "detodopeliculas",
+      "name": "DeTodoPeliculas",
+      "description": "Streams en Español desde detodopeliculas.nu (Vidara y Vidsonic)",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/detodopeliculas.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "documaniatv",
+      "name": "DocumaniaTV",
+      "description": "Documentales en Español desde DocumaniaTV (video directo, sin embeds de terceros).",
+      "version": "2.7.2",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/documaniatv.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "donghualife",
+      "name": "DonghuaLife",
+      "description": "Donghuas subtitulados al espanol desde DonghuaLife (solo capitulos gratuitos, sin VIP).",
+      "version": "1.0.4",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/donghualife.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "doramasflix",
+      "name": "DoramasFlix",
+      "description": "Streams en Español desde doramasflix.co",
+      "version": "1.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/doramasflix.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "doramasyt",
+      "name": "DoramasYT",
+      "description": "Doramas asiaticos en Latino desde DoramasYT.",
+      "version": "2.6.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/doramasyt.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "embed69",
+      "name": "Embed69",
+      "description": "Streams en Español desde embed69.org",
+      "version": "2.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/embed69.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "entrepeliculasyseries",
+      "name": "EntrePeliculasYSeries",
+      "description": "Peliculas y series en Latino desde EntrePeliculasYSeries.",
+      "version": "2.6.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/entrepeliculasyseries.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "gnula",
+      "name": "Gnula",
+      "description": "Peliculas y series en Latino, Castellano y Subtitulado desde Gnula (gnula.life, con gnula.one de respaldo para peliculas).",
+      "version": "2.0.5",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/gnula.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "gnulahd",
+      "name": "GnulaHD",
+      "description": "Cine y series en HD desde GnulaHD. Latino, Castellano y Subtitulado (UFOLoad y servidores extra).",
+      "version": "2.1.0",
+      "author": "KennethJYS",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/gnulahd.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "hackstore",
+      "name": "HackStore",
+      "description": "Streams en Latino desde HackStore.",
+      "version": "3.7.10",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hackstore.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "hdfull",
+      "name": "HDFull",
+      "description": "Streams en Español desde hdfull.love",
+      "version": "1.0.0",
+      "author": "redblacker8",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdfull.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "hdhub4u",
+      "name": "HDHub4u",
+      "description": "HDHub4u filtrado: solo archivos con audio en Latino o Castellano.",
+      "version": "1.0.0",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdhub4u.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "henaojara",
+      "name": "HenaoJara",
+      "description": "Streams en Español desde henaojara.net",
+      "version": "1.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/henaojara.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "homecine",
+      "name": "HomeCine",
+      "description": "Peliculas y series en Latino y Castellano desde HomeCine.",
+      "version": "1.1.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/homecine.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "jkanime",
+      "name": "JKAnime",
+      "description": "Streams en Español desde jkanime.net",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/jkanime.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "katanime",
+      "name": "KatAnime",
+      "description": "Anime subtitulado al espanol (y latino cuando el sitio lo tiene) desde KatAnime.",
+      "version": "1.0.4",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/katanime.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "lacartoons",
+      "name": "LACartoons",
+      "description": "Series de dibujos animados en Español Latino desde lacartoons.com",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/lacartoons.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "lamovie",
+      "name": "LaMovie",
+      "description": "Streams en Español desde lamovie.org",
+      "version": "2.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/lamovie.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "latanime",
+      "name": "LatAnime",
+      "description": "Streams en Español desde latanime.org",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/latanime.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "description": "Películas y series en Español.",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/max.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "megadedeoficial",
+      "name": "MegaDedeOficial",
+      "description": "Películas y series con player PoW/AES",
+      "version": "2.0.1",
+      "author": "custom-latino",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/megadedeoficial.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "logo": "https://megadede.mobi/favicon.ico"
+    },
+    {
+      "id": "mirandogratis",
+      "name": "MirandoGratis",
+      "version": "1.0.0",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/mirandogratis.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "monoschinos",
+      "name": "MonosChinos",
+      "description": "Streams en Español desde monoschinos2.net",
+      "version": "1.0.1",
+      "author": "Droydr13",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/monoschinos.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "moviebox",
+      "name": "MovieBox",
+      "version": "1.0.0",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/moviebox.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "mundodonghua",
+      "name": "MundoDonghua",
+      "description": "Donghuas (animacion china) en Español desde MundoDonghua.",
+      "version": "2.7.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/mundodonghua.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "peliculasflix",
+      "name": "PeliculasFlix",
+      "description": "Streams en Español desde pelisflixhd.blog",
+      "version": "1.0.0",
+      "author": "Droydr13",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/peliculasflix.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelis182",
+      "name": "Pelis182",
+      "description": "Gran catálogo de películas y series en Latino/Español desde Pelis182.net.",
+      "version": "1.0.1",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pelis182.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "peliserieshoy",
+      "name": "PelisSeriesHoy",
+      "description": "Streams en Español desde pelisserieshoy.com",
+      "version": "2.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/peliserieshoy.js",
+      "enabled": false,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelisforte",
+      "name": "Pelisforte",
+      "description": "Streams en Español desde pelisforte.se (Okhd)",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pelisforte.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelisgo",
+      "name": "PelisGo",
+      "description": "Peliculas y series de PelisGo (pelisgo.online) con su propia API y sesion: Latino y Castellano por separado, con Pixeldrain cuando esta disponible.",
+      "version": "3.1.20",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pelisgo.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelishax",
+      "name": "PelisHax",
+      "description": "Peliculas y series en Latino, Castellano y Subtitulado desde PelisHax (pelishaxpro.com).",
+      "version": "1.0.2",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pelishax.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelispanda",
+      "name": "Pelispanda",
+      "description": "Streams en Español desde pelispanda.org",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pelispanda.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelispedia",
+      "name": "Pelispedia",
+      "description": "Streams en Español desde pelispedia.is",
+      "version": "1.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pelispedia.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelisplus",
+      "name": "Pelisplus",
+      "description": "Streams en Español desde pelisplushd.bz",
+      "version": "1.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pelisplus.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "plutotv",
+      "name": "Pluto TV",
+      "description": "Peliculas y series gratis de Pluto TV (solo contenido bajo demanda, sin canales en vivo), con el catalogo del pais del usuario.",
+      "version": "1.0.6",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/plutotv.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "rcn",
+      "name": "RCN",
+      "description": "Novelas, series y peliculas gratis de RCN Total (Colombia) via su propia API (Cloud Unity). Solo contenido sin DRM.",
+      "version": "2.6.9",
+      "author": "Doyrd (+ ayuda de un colaborador)",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/rcn.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "retrolatino",
+      "name": "RetroLatino",
+      "version": "1.0.0",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/retrolatino.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "retrotve",
+      "name": "RetroTve",
+      "description": "Películas y series retro vía treembed",
+      "version": "1.0.1",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/retrotve.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=retrotve.com&sz=128",
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ]
+    },
+    {
+      "id": "reydonghua",
+      "name": "ReyDonghua",
+      "description": "Donghuas (animacion china) en Latino desde ReyDonghua.",
+      "version": "2.6.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/reydonghua.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "seriesflix",
+      "name": "Seriesflix",
+      "description": "Streams en Español desde pelisflixhd1.online",
+      "version": "2.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/seriesflix.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "seriesmetro",
+      "name": "SeriesMetro",
+      "description": "Streams en Español desde seriesmetro.net",
+      "version": "2.0.1",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/seriesmetro.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "showbox",
+      "name": "ShowBox",
+      "description": "ShowBox filtrado: solo archivos con audio en Latino o Castellano.",
+      "version": "1.0.0",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/showbox.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "sololatino",
+      "name": "SoloLatino",
+      "description": "Streams en Español desde sololatino.net",
+      "version": "1.0.0",
+      "author": "Droydr13",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/sololatino.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "tioanime",
+      "name": "TioAnime",
+      "description": "Streams en Español desde tioanime.com",
+      "version": "1.0.0",
+      "author": "TicoLibre",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tioanime.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "tioplus",
+      "name": "TioPlus",
+      "description": "Peliculas y series en Latino desde TioPlus.",
+      "version": "2.6.9",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tioplus.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "uhdmovies",
+      "name": "UHDMovies",
+      "description": "UHDMovies filtrado: solo archivos con audio en Latino o Castellano.",
+      "version": "1.0.0",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/uhdmovies.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "unlimplay",
+      "name": "UnlimPlay",
+      "description": "Peliculas y series en Latino, Castellano y Subtitulado desde UnlimPlay.",
+      "version": "1.0.2",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/unlimplay.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "veronline",
+      "name": "VerOnline",
+      "description": "Series en Latino, Español y VOSE desde VerOnline.",
+      "version": "1.0.1",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/veronline.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "verpelis",
+      "name": "VerPelis",
+      "description": "Películas y series actuales en español latino e inglés de verpelis.gratis.",
+      "version": "1.0.1",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/verpelis.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "logo": "https://verpelis.gratis/favicon.ico"
+    },
+    {
+      "id": "videasy",
+      "name": "VidEasy",
+      "description": "VidEasy filtrado: servidor LaMovie en Latino y videos con pista de audio en Latino o Castellano.",
+      "version": "2.7.1",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/videasy.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "vidfast",
+      "name": "VidFast",
+      "description": "VidFast filtrado: solo videos con pista de audio en Latino o Castellano.",
+      "version": "1.0.1",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidfast.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink",
+      "description": "VidLink filtrado: solo videos con pista de audio en Latino o Castellano.",
+      "version": "1.0.1",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidlink.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "vimeus",
+      "name": "Vimeus",
+      "description": "Peliculas, series y animes desde Vimeus usando el ID de TMDB.",
+      "version": "1.1.10",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vimeus.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "vitaminagg",
+      "name": "VitaminaGG",
+      "description": "Peliculas, series y anime en Latino desde VitaminaGG.",
+      "version": "2.6.10",
+      "author": "Doyrd",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vitaminagg.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "xupalace",
+      "name": "Xupalace",
+      "description": "Streams en Latino desde Xupalace. Resuelve hosts conocidos y desconocidos (StreamWish, VOE, VidHide, Filemoon, DoodStream...).",
+      "version": "2.1.1",
+      "author": "KennethJYS",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/xupalace.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    }
+  ]
+}

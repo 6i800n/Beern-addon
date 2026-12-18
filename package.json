@@ -1,0 +1,14 @@
+{
+  "name": "nuvio-repack-latam-selfhost",
+  "version": "0.2.2",
+  "private": true,
+  "description": "Self-hosted server for the Nuvio Latam Repack plugin (manifest + provider scripts), ready for Render.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "SEE LICENSE IN README.md"
+}
