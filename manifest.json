@@ -1,6 +1,9 @@
 {
+  "id": "nuvio-latam-repack",
   "name": "Nuvio Latam Repack",
-  "version": "0.2.2",
+  "version": "0.3.0",
+  "description": "74 proveedores LATAM en un solo plugin de Nuvio. Instalar en Ajustes/Configuracion -> Plugins (no en Addons).",
+  "author": "repack de ticolibre, Droydr13, Digitalito, latinokodi, rualesjer-netizen, Nahiro18",
   "scrapers": [
     {
       "id": "4khdhub",
@@ -136,8 +139,8 @@
     },
     {
       "id": "animeyt",
-      "name": "AnimeYT",
-      "description": "DESACTIVADO: su dominio (animeyt.es) ya no existe y no tiene alternativas configuradas.",
+      "name": "AnimeYT (legacy)",
+      "description": "DESACTIVADO: su dominio (animeyt.es) ya no existe. Su sucesor (latinoyt.pro) está cubierto por el proveedor LatinoYT.",
       "version": "1.0.0",
       "supportedTypes": [
         "movie",
@@ -147,6 +150,26 @@
       "enabled": false,
       "contentLanguage": [
         "es"
+      ]
+    },
+    {
+      "id": "animeytcc",
+      "name": "AnimeYT (animeyt.cc)",
+      "author": "repack",
+      "description": "Anime latino desde animeyt.cc (esquemas /tv/{slug} y /{id}/anime/{slug}-capitulo-{n}). El sitio usa Cloudflare; puede fallar si el sitio bloquea la app.",
+      "version": "1.0.0",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animeytcc.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
       ]
     },
     {
@@ -607,6 +630,26 @@
       "enabled": true,
       "contentLanguage": [
         "es"
+      ]
+    },
+    {
+      "id": "latinoyt",
+      "name": "LatinoYT",
+      "author": "repack",
+      "description": "Anime latino y castellano desde latinoyt.pro (sucesor de animeyt.es). El sitio usa Cloudflare; puede fallar si el sitio bloquea la app.",
+      "version": "1.0.0",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/latinoyt.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
       ]
     },
     {
