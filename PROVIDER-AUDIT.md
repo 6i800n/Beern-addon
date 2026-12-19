@@ -1,13 +1,13 @@
-# Provider audit — Nuvio Latam Repack v0.2.2 (December 2025)
+# Provider audit — Nuvio Latam Repack v0.3.0 (December 2025)
 
-What was checked across all 74 scraper scripts and the manifest, what was found, and what was
+What was checked across all 76 scraper scripts and the manifest, what was found, and what was
 changed. All checks were run against the files as packaged in this repository.
 
-## 1. Static checks (all 74 files)
+## 1. Static checks (all 76 files)
 
 | Check | Result |
 |---|---|
-| `node --check` syntax validation | **74/74 pass** |
+| `node --check` syntax validation | **76/76 pass** (74 original + 2 new) |
 | Manifest entry ↔ `providers/*.js` file mapping | **1:1, no orphans on either side** |
 | Every scraper exports `getStreams` | **Yes** (all use the standard `module.exports = { getStreams }` contract) |
 | Remote code loading (`createElement('script')`, CDN script injection) | **None found** |
@@ -15,7 +15,7 @@ changed. All checks were run against the files as packaged in this repository.
 | `eval()` usage | 5 files — all benign: 1 legacy unpacker comment, 1 polyfill math API, 1 guarded `eval("require")` in a Node-only branch |
 | Hardcoded TMDB `api_key` | The well-known public Stremio community key (`439c...a01c`) used by all providers — intentional, not a secret leak |
 
-## 2. Domain liveness (all 74 providers)
+## 2. Domain liveness (all 74 original providers)
 
 Every domain referenced by the providers was resolved in DNS and probed over HTTPS with browser
 headers, with HTTP fallback. Findings:
@@ -30,7 +30,8 @@ headers, with HTTP fallback. Findings:
 - **AnimeYT** — sole domain `animeyt.es` is dead (NXDOMAIN), no fallbacks configured. The script
   cannot be fixed without a replacement domain, so the scraper was **disabled in the manifest**
   (`enabled: false`) and its description explains why. Nuvio will no longer waste a request on it
-  for every title.
+  for every title. In v0.3.0 the successor site is covered by the new **LatinoYT** provider
+  (`latinoyt.pro`), and the legacy entry was renamed "AnimeYT (legacy)" with a pointer to it.
 
 ### Verified working as-is
 
@@ -57,7 +58,32 @@ work from the Nuvio app (residential IP + browser-like headers):
 `api3.aoneroom.com` (MovieBox), `veronline.tax` (HTTP-only cert), `awish.pro` (MegadeOficial
 player host, 401 on bare probe).
 
-## 3. Error-handling review
+## 3. New providers in v0.3.0 (built offline — treat as beta)
+
+The user requested two anime sites: `latinoyt.pro` (successor of the dead `animeyt.es`) and
+`animeyt.cc`. Both serve a **full-site Cloudflare challenge** to every egress path available in
+this sandbox (direct fetch, headless Chrome, Wayback Machine, reader proxies, translate proxy),
+so their live markup could not be inspected. What is actually known:
+
+- **animeyt.cc** — URL scheme confirmed from real indexed links: series detail at
+  `/tv/{slug}/` and episodes at `/{postId}/anime/{slug}-capitulo-{n}/`.
+- **latinoyt.pro** — only the homepage branding is confirmed ("LatinoYT - Anime Online - Latino
+  y Castellano", LAT/CAST dual-audio labels). No episode URL could be verified.
+
+Both providers (`providers/latinoyt.js`, `providers/animeytcc.js`) follow the house pattern
+(TMDB es-ES/es-MX/en-US titles, scored site search, embed resolution) but are **defensive**:
+several search/detail/episode schemes are tried, episode links are harvested generically from
+detail pages (number extracted from href/text), and extraction handles direct HLS/MP4 players,
+iframes, server-tab links, streamtape and packed players. `fetchText` treats Cloudflare
+challenge pages and 403s as "site unreachable" so the provider returns `[]` instead of garbage.
+
+Validation: offline fixture suite in `/home/z/my-project/scripts/test_new_providers.js` —
+15/15 pass (search+match, S1E8/S2E5 episode links, season preference, `/ver/` fallback URL
+construction, movie detail-page player, streamtape unpack, challenge → `[]`, network error →
+`[]`). **Live behavior is unverified**; if either provider misbehaves, disable it with
+`DISABLED_PROVIDERS=latinoyt` / `animeytcc`.
+
+## 4. Error-handling review
 
 - All providers follow the repack's pattern of wrapping network work in try/catch or `.catch()`
   chains and returning `[]` on failure, so one dead provider degrades gracefully instead of
@@ -65,13 +91,25 @@ player host, 401 on bare probe).
 - The one file that appeared to lack error handling (`7movies.js`) in fact ends its promise chain
   with `.catch(err => ...)` returning `[]` — fine as-is.
 
-## 4. Manifest changes in this version (0.2.1 → 0.2.2)
+## 5. Manifest changes in this version (0.2.1 → 0.3.0)
 
-1. `animeyt`: `enabled: true` → `false`, with a description explaining the dead domain.
-2. Version bumped to `0.2.2`.
+1. `animeyt`: `enabled: true` → `false`, with a description explaining the dead domain; renamed
+   "AnimeYT (legacy)" in v0.3.0, pointing at the new LatinoYT provider.
+2. Version bumped to `0.2.2` (provider fixes), `0.2.3` (manifest compatibility) and `0.3.0`
+   (two new anime providers).
 3. (Provider file) `4khdhub.js` fallback `BASE_URL` updated to `https://4khdhub.lol`.
+4. Added top-level `id` (`nuvio-latam-repack`), `description` and `author` to the manifest.
+   Context: installing the URL in Nuvio's **Addons** screen fails with
+   `Manifest missing "id"` because that installer validates the **Stremio** manifest schema
+   (`AddonManifestParser` requires `id`/`name`/`version`/`resources`), while the Nuvio
+   **Plugins** installer (`PluginManifestParser`) accepts `name`/`version`/`scrapers`.
+   The plugin manifest must be installed under **Plugins**, not Addons. The added `id` makes
+   stricter editions/forks happy; official parsers ignore unknown fields, so it is safe.
+5. New scrapers in v0.3.0: `latinoyt` (Latinoyt, latinoyt.pro) and `animeytcc`
+   (AnimeYT, animeyt.cc), both `enabled: true` with `contentLanguage: ["es"]` and
+   `formats: ["m3u8", "mp4"]` — see section 3 for the beta caveats.
 
-## 5. Maintenance tips
+## 6. Maintenance tips
 
 - When a provider stops working, check its domain's DNS first (`dig +short <domain>`); these
   sites rotate domains often. Most providers keep a `DOMAINS`/fallback list near the top of the
